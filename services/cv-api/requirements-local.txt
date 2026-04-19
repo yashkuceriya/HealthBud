@@ -1,0 +1,7 @@
+# From repo root: pip install -r services/cv-api/requirements-local.txt
+-e packages/signals-tongue
+-e packages/signals-voice
+-e packages/signals-face-rppg
+-e packages/signals-sclera
+-e packages/drift-core
+-e services/cv-api

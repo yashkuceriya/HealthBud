@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* HealthBud design tokens — warm off-white light, deep neutral dark.
+   Avoid pure white / pure black. One restrained accent. */
+:root {
+  --paper: #f5f2ec;
+  --paper-raised: #fbf9f4;
+  --ink: #15161a;
+  --ink-soft: #4a4d57;
+  --ink-mute: #8b8f9a;
+  --rule: #e3ddd1;
+  --rule-strong: #cdc6b6;
+
+  --accent: #1e4fd8;
+  --accent-soft: #e6ecfb;
+  --accent-ink: #ffffff;
+
+  --drift: #b27a14;
+  --drift-soft: #fcf2dd;
+  --stable: #2e7d6b;
+  --stable-soft: #e2f0ec;
+
+  --danger: #b3261e;
+  --danger-soft: #f9e3e1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #15161a;
+    --paper-raised: #1c1e24;
+    --ink: #f3eee2;
+    --ink-soft: #b6b6bd;
+    --ink-mute: #6b6e78;
+    --rule: #2a2c33;
+    --rule-strong: #3a3d46;
+
+    --accent: #6f96ff;
+    --accent-soft: #1e2a4a;
+    --accent-ink: #0a0b10;
+
+    --drift: #d6a651;
+    --drift-soft: #2a2316;
+    --stable: #6dbfa9;
+    --stable-soft: #18241f;
+
+    --danger: #e07b73;
+    --danger-soft: #2a1614;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-mute: var(--ink-mute);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-drift: var(--drift);
+  --color-drift-soft: var(--drift-soft);
+  --color-stable: var(--stable);
+  --color-stable-soft: var(--stable-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* Mono labels: tracked, uppercase utility used in many places */
+.label-mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.numeric {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.01em;
+}

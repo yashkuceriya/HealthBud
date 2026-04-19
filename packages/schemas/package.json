@@ -1,0 +1,13 @@
+{
+  "name": "@healthbud/schemas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node ./scripts/generate.mjs",
+    "build": "node ./scripts/generate.mjs"
+  },
+  "devDependencies": {
+    "json-schema-to-typescript": "^15.0.4"
+  }
+}

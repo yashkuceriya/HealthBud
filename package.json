@@ -1,0 +1,18 @@
+{
+  "name": "healthbud",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm -r run build",
+    "lint": "pnpm -r run lint",
+    "copy-lint": "node ./packages/alerting/scripts/copy-lint.mjs",
+    "schemas:generate": "pnpm --filter @healthbud/schemas generate",
+    "seed:demo": "pnpm exec tsx scripts/seed-demo.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3"
+  },
+  "packageManager": "pnpm@9.15.4"
+}

@@ -1,0 +1,13 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "healthbud-signals-face-rppg"
+version = "0.1.0"
+description = "rPPG HR/HRV via POS algorithm on Haar-detected face/cheek ROI"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "opencv-python-headless>=4.9"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/healthbud_signals_face_rppg"]

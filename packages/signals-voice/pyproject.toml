@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "healthbud-signals-voice"
+version = "0.1.0"
+description = "Voice jitter, shimmer, HNR, MFCC from sustained vowel audio"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "librosa>=0.10",
+  "soundfile>=0.12",
+  "scipy>=1.11",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/healthbud_signals_voice"]

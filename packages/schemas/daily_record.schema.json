@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://healthbud.local/schemas/daily_record.json",
+  "title": "DailyRecord",
+  "type": "object",
+  "required": ["date", "user_id", "capture_quality", "tongue", "eye", "face_rppg", "voice"],
+  "additionalProperties": false,
+  "properties": {
+    "date": { "type": "string", "format": "date", "description": "ISO date YYYY-MM-DD" },
+    "user_id": { "type": "string", "format": "uuid" },
+    "capture_quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tongue_photo": { "$ref": "#/$defs/qualityGate" },
+        "face_video": { "$ref": "#/$defs/qualityGateVideo" },
+        "voice_clip": { "$ref": "#/$defs/qualityGateVoice" }
+      }
+    },
+    "tongue": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lab_body_mean": { "$ref": "#/$defs/lab" },
+        "coating": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "coverage_pct": { "type": "number" },
+            "thickness_score": { "type": "number" },
+            "yellow_index": { "type": "number" }
+          }
+        },
+        "shape": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "area_ratio": { "type": "number" },
+            "edge_scallop_score": { "type": "number" }
+          }
+        }
+      }
+    },
+    "eye": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sclera_yellow_index": { "type": "number" }
+      }
+    },
+    "face_rppg": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "resting_hr_bpm": { "type": ["integer", "null"] },
+        "hrv_rmssd_ms": { "type": ["number", "null"] }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "jitter_local": { "type": "number" },
+        "shimmer_local": { "type": "number" },
+        "hnr_db": { "type": "number" },
+        "mfcc_mean": { "type": "array", "items": { "type": "number" } }
+      }
+    }
+  },
+  "$defs": {
+    "lab": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "L": { "type": "number" },
+        "a": { "type": "number" },
+        "b": { "type": "number" }
+      },
+      "required": ["L", "a", "b"]
+    },
+    "qualityGate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "passed": { "type": "boolean" },
+        "score": { "type": "number" },
+        "issues": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["passed", "score", "issues"]
+    },
+    "qualityGateVideo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "passed": { "type": "boolean" },
+        "score": { "type": "number" },
+        "issues": { "type": "array", "items": { "type": "string" } },
+        "seconds_usable": { "type": "number" },
+        "motion_score": { "type": "number" }
+      },
+      "required": ["passed", "score", "issues"]
+    },
+    "qualityGateVoice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "passed": { "type": "boolean" },
+        "score": { "type": "number" },
+        "issues": { "type": "array", "items": { "type": "string" } },
+        "duration_sec": { "type": "number" },
+        "snr_estimate_db": { "type": "number" }
+      },
+      "required": ["passed", "score", "issues"]
+    }
+  }
+}
